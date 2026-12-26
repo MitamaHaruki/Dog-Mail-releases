@@ -1,6 +1,6 @@
 # DogMail — 配布物置き場
 
-[DogMail](https://github.com/MitamaHaruki/Dog-Mail) のインストーラを置くためのリポジトリです。
+[DogMail](https://mitamaharuki.github.io/Dog-Mail-releases/) のインストーラを置くためのリポジトリです。
 **ソースコードはここにはありません**（別の非公開リポジトリにあります）。
 
 アプリの［設定］→［システム］→［更新］は、ここのリリースを見て新しい版が出ていないか確かめます。

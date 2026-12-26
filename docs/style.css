@@ -1,0 +1,113 @@
+/* 色は DogMail のアプリのテーマ（Light.xaml / Dark.xaml）と同じものを使う。 */
+:root {
+  color-scheme: light dark;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --text: #16181c;
+  --muted: #63666d;
+  --line: #e2e2df;
+  --accent: #24457a;
+  --on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --surface: #1e2024;
+    --text: #e7e8ea;
+    --muted: #a3a8b1;
+    --line: #33363d;
+    --accent: #8fb3ee;
+    --on-accent: #16171a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.85;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.page {
+  max-width: 43rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 3rem;
+}
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
+h1 { margin: 0; font-size: 2rem; }
+h2 { margin: 3rem 0 0.75rem; font-size: 1.3rem; }
+h3 { margin: 1.75rem 0 0.4rem; font-size: 1.05rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
+ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin-bottom: 0.4rem; }
+
+code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* 表紙 */
+.lead { display: flex; align-items: center; gap: 1.25rem; }
+.lead img { width: 5rem; height: 5rem; flex: none; }
+.lead p { margin: 0.25rem 0 0; color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 2rem 0 0; }
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.button:hover { opacity: 0.9; }
+
+/* 「名前と説明」の並び。狭い画面では縦に並ぶ */
+dl { margin: 0 0 1rem; border-top: 1px solid var(--line); }
+dl > div { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+dt { font-weight: 600; }
+dd { margin: 0.15rem 0 0; }
+dd + dd { color: var(--muted); font-size: 0.92rem; }
+
+@media (min-width: 38rem) {
+  dl > div { display: grid; grid-template-columns: 13rem 1fr; column-gap: 1.5rem; }
+  dd { grid-column: 2; margin: 0; }
+  dd + dd { margin-top: 0.15rem; }
+}
+
+/* いちばん伝えたいこと */
+.summary {
+  margin: 1.75rem 0 0;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.summary > :last-child { margin-bottom: 0; }
+
+.back { margin: 0 0 1.5rem; }
+.date { margin: 0.4rem 0 0; color: var(--muted); }
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+footer p { margin: 0 0 0.25rem; }
